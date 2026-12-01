@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justin Martínez — Portafolio</title>
+  <meta name="description" content="Justin Alonso Martínez Molina · Estudiante avanzado de Ingeniería en Computación (TEC). Desarrollo web, soporte técnico, gestión de proyectos y contenido digital.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Justin Martínez — Portafolio">
+  <meta property="og:description" content="Junior Software Developer · Tech Support · Contenido digital">
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__count mono"><span id="loaderNum">000</span></div>
+    <div class="loader__word">
+      <span class="loader__im">Hola, soy</span>
+      <span class="loader__name">Justin Martínez<i class="dot"></i></span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============ PROGRESS + NAV ============ -->
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo" data-magnetic aria-label="Inicio">
+      <span>JM</span>
+    </a>
+    <nav class="nav__pill" aria-label="Secciones">
+      <span class="nav__indicator" id="navIndicator"></span>
+      <a href="#perfil" data-nav>Perfil</a>
+      <a href="#experiencia" data-nav>Experiencia</a>
+      <a href="#proyectos" data-nav>Proyectos</a>
+      <a href="#contenido" data-nav>Contenido</a>
+      <a href="#formacion" data-nav>Formación</a>
+      <a href="#contacto" data-nav>Contacto</a>
+    </nav>
+    <a href="assets/docs/Justin-Martinez-CV.pdf" download class="nav__cta" data-magnetic>
+      <span>CV</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="#perfil" data-menu>Perfil</a>
+    <a href="#experiencia" data-menu>Experiencia</a>
+    <a href="#proyectos" data-menu>Proyectos</a>
+    <a href="#contenido" data-menu>Contenido</a>
+    <a href="#formacion" data-menu>Formación</a>
+    <a href="#contacto" data-menu>Contacto</a>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+
+      <div class="hero__top mono">
+        <span class="hero__status"><i></i> Disponible para nuevas oportunidades</span>
+        <span>San Carlos, Costa Rica · <span id="clock">--:--</span></span>
+      </div>
+
+      <h1 class="hero__title" aria-label="Justin Martínez">
+        <span class="line"><span class="split" data-split>Justin</span></span>
+        <span class="line line--indent"><span class="split" data-split>Martínez</span><i class="dot"></i></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <div class="hero__wheel" aria-label="Roles">
+          <span class="hero__wheel-prefix">Me dedico a</span>
+          <div class="wheel" id="wheel">
+            <ul>
+              <li>Tech Support</li>
+              <li>Desarrollo Web</li>
+              <li>Project Management</li>
+              <li>Contenido Digital</li>
+              <li>Motion Design</li>
+              <li>Atención al Cliente</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hero__lead reveal-up">
+          Estudiante avanzado de <strong>Ingeniería en Computación</strong> en el TEC.
+          Uno código, clientes y contenido para que las cosas funcionen — y se vean bien.
+        </p>
+        <div class="hero__actions reveal-up">
+          <a href="#proyectos" class="btn btn--dark" data-magnetic><span>Ver proyectos</span></a>
+          <a href="#contacto" class="btn btn--ghost" data-magnetic><span>Contactar</span></a>
+        </div>
+      </div>
+
+      <a href="#perfil" class="hero__scroll mono" aria-label="Bajar">
+        <span>Scroll</span><i></i>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="brands" aria-label="Marcas con las que he trabajado">
+      <p class="brands__label mono">Marcas con las que he trabajado</p>
+      <div class="marquee">
+        <div class="marquee__track" id="marquee">
+          <img src="assets/logos/grupoayj.png" alt="Grupo A&J">
+          <img src="assets/logos/aelectrics.png" alt="A Electrics Technologies">
+          <img src="assets/logos/constructoramr.png" alt="MR Constructora">
+          <img src="assets/logos/acometec.png" alt="Acometec">
+          <img src="assets/logos/altamira.png" alt="Café Altamira">
+          <img src="assets/logos/ma.png" alt="M.A Soluciones Eléctricas">
+          <img src="assets/logos/jsportcode.png" alt="JSportCode">
+          <img src="assets/logos/sifunk.png" alt="Sí Fun'K">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS SPLIT ============ -->
+    <section class="stats module" data-module="01">
+      <div class="stat">
+        <span class="stat__num"><span data-count="39">0</span></span>
+        <span class="stat__label">Cursos aprobados<br>en el TEC</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num"><span data-count="6">0</span>+</span>
+        <span class="stat__label">Marcas atendidas<br>con Sí Fun'K</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num"><span data-count="30">0</span>+</span>
+        <span class="stat__label">Repositorios propios<br>y colaborativos</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num"><span data-count="3">0</span>+</span>
+        <span class="stat__label">Años en roles<br>administrativos</span>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL (doc-title) ============ -->
+    <section class="profile module" id="perfil" data-module="02">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">02 / 08</span>
+        <span class="sec-head__name mono">Perfil</span>
+      </header>
+      <p class="profile__text" id="profileText">
+        Soy estudiante en la etapa final de Ingeniería en Computación. Combino fundamentos de desarrollo de software con experiencia real atendiendo clientes, organizando requerimientos y entregando proyectos. He trabajado con Scrum en un sistema que un cliente usa todos los días, y hoy dirijo mi propio emprendimiento de contenido digital. Busco crecer en Tech Support o como Junior Project Manager.
+      </p>
+      <div class="chips reveal-up">
+        <span class="chip">Resolución de problemas</span>
+        <span class="chip">Comunicación técnica y no técnica</span>
+        <span class="chip">Scrum · PMBOK</span>
+        <span class="chip">Documentación</span>
+        <span class="chip">Excel y reportes</span>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA (timeline) ============ -->
+    <section class="experience module" id="experiencia" data-module="03">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">03 / 08</span>
+        <span class="sec-head__name mono">Experiencia</span>
+      </header>
+      <h2 class="big-title"><span class="mask"><span>Trayectoria</span></span></h2>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline__line"><span id="timelineFill"></span></div>
+
+        <article class="tl-item">
+          <span class="tl-item__dot"></span>
+          <div class="tl-item__meta mono">2026 — Hoy</div>
+          <div class="tl-item__body">
+            <h3>Sí Fun'K <em>Fundador · Contenido y marketing digital</em></h3>
+            <ul>
+              <li>Levanto necesidades, preparo propuestas y defino el alcance de cada entregable.</li>
+              <li>Coordino diseño, fotografía, grabación, edición y motion graphics.</li>
+            </ul>
+            <div class="tl-item__tags"><span>Grupo A&amp;J</span><span>A Electrics</span><span>MR Constructora</span><span>Acometec</span><span>Café Altamira</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-item__dot"></span>
+          <div class="tl-item__meta mono">En curso</div>
+          <div class="tl-item__body">
+            <h3>JSportCode <em>Fundador · E-commerce de calzado</em></h3>
+            <ul>
+              <li>Atiendo pedidos y consultas por WhatsApp, Instagram y Facebook, incluida la posventa.</li>
+              <li>Diseño la plataforma: catálogo, panel administrativo e importación de catálogos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-item__dot"></span>
+          <div class="tl-item__meta mono">2024 — 2025</div>
+          <div class="tl-item__body">
+            <h3>A.Electryc <em>Área administrativa y documental</em></h3>
+            <ul>
+              <li>Tablas, planillas y reportes en Excel; proformas y control documental.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-item__dot"></span>
+          <div class="tl-item__meta mono">2024 — 2025</div>
+          <div class="tl-item__body">
+            <h3>Mármol Eléctrica <em>Área administrativa y financiera</em></h3>
+            <ul>
+              <li>Cuentas por cobrar y por pagar, facturas de compra y registros bancarios.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-item__dot"></span>
+          <div class="tl-item__meta mono">2023 — 2024</div>
+          <div class="tl-item__body">
+            <h3>Autos Moya <em>Apoyo administrativo y financiero</em></h3>
+            <ul>
+              <li>Pagos, ventas, ingresos, egresos e impuestos; apoyo al sistema de crédito de vehículos.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS (glass cards) ============ -->
+    <section class="projects module" id="proyectos" data-module="04">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">04 / 08</span>
+        <span class="sec-head__name mono">Proyectos</span>
+      </header>
+      <div class="projects__head">
+        <h2 class="big-title"><span class="mask"><span>Lo que he</span></span><span class="mask"><span>construido</span></span></h2>
+        <div class="filters" id="filters" role="tablist">
+          <span class="filters__pill" id="filterPill"></span>
+          <button class="is-active" data-filter="all">Todos</button>
+          <button data-filter="web">Web</button>
+          <button data-filter="sistemas">Sistemas</button>
+          <button data-filter="xr">VR / Juegos</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"><!-- rendered by JS --></div>
+    </section>
+
+    <!-- ============ CONTENIDO (rail) ============ -->
+    <section class="content module" id="contenido" data-module="05">
+      <div class="content__pin" id="contentPin">
+        <header class="sec-head">
+          <span class="sec-head__idx mono">05 / 08</span>
+          <span class="sec-head__name mono">Contenido · Sí Fun'K</span>
+        </header>
+        <div class="content__intro">
+          <h2 class="big-title"><span class="mask"><span>De la idea</span></span><span class="mask"><span>al corte final</span></span></h2>
+          <p class="muted">Videos verticales, animaciones y motion graphics para marcas locales. Guion, grabación, edición y animación con Remotion.</p>
+        </div>
+        <div class="rail" id="rail">
+          <div class="rail__bar" aria-hidden="true"></div>
+          <div class="rail__track" id="railTrack">
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/constructoramr.jpg" data-src="assets/reels/constructoramr.mp4"></video>
+              <figcaption><b>MR Constructora</b><span>Equipo en obra</span></figcaption>
+            </figure>
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/aelectrics.jpg" data-src="assets/reels/aelectrics.mp4"></video>
+              <figcaption><b>A Electrics</b><span>Comercial</span></figcaption>
+            </figure>
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/ferreteria.jpg" data-src="assets/reels/ferreteria.mp4"></video>
+              <figcaption><b>Grupo A&amp;J</b><span>Ferretería</span></figcaption>
+            </figure>
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/acometec.jpg" data-src="assets/reels/acometec.mp4"></video>
+              <figcaption><b>Acometec</b><span>Animación · Rayo</span></figcaption>
+            </figure>
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/mr-presentacion.jpg" data-src="assets/reels/mr-presentacion.mp4"></video>
+              <figcaption><b>MR Constructora</b><span>Presentación de proyecto</span></figcaption>
+            </figure>
+            <figure class="reel" data-cursor="Play">
+              <video muted loop playsinline preload="none" poster="assets/reels/carnes.jpg" data-src="assets/reels/carnes.mp4"></video>
+              <figcaption><b>Grupo A&amp;J</b><span>Carnicería</span></figcaption>
+            </figure>
+            <div class="reel reel--more">
+              <span class="mono">Más reels</span>
+              <a href="https://www.facebook.com/share/r/1CE21PPZ8U/" target="_blank" rel="noopener">Reel 01 ↗</a>
+              <a href="https://www.facebook.com/share/r/1A3DtEeous/" target="_blank" rel="noopener">Reel 02 ↗</a>
+              <a href="https://www.facebook.com/share/r/1A84EUJb5z/" target="_blank" rel="noopener">Reel 03 ↗</a>
+              <a href="https://www.facebook.com/share/r/18eFWBG2Yn/" target="_blank" rel="noopener">Reel 04 ↗</a>
+              <a href="https://www.facebook.com/share/r/1Dw77JQSwp/" target="_blank" rel="noopener">Reel 05 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESO (checklist) ============ -->
+    <section class="process module" data-module="05b">
+      <div class="process__left">
+        <span class="mono muted">Cómo trabajo</span>
+        <h2 class="big-title big-title--sm"><span class="mask"><span>Del requerimiento</span></span><span class="mask"><span>a la entrega</span></span></h2>
+        <p class="muted">El mismo método me sirve para un sistema web, un ticket de soporte o un video para un cliente.</p>
+      </div>
+      <ol class="checklist" id="checklist">
+        <li><i></i><div><b>Escuchar</b><span>Entender la necesidad real del cliente o usuario.</span></div></li>
+        <li><i></i><div><b>Definir</b><span>Alcance, requerimientos y entregables por escrito.</span></div></li>
+        <li><i></i><div><b>Organizar</b><span>Tareas, tiempos y responsables — Scrum cuando aplica.</span></div></li>
+        <li><i></i><div><b>Construir</b><span>Código, diseño o producción, con revisiones cortas.</span></div></li>
+        <li><i></i><div><b>Entregar y dar seguimiento</b><span>Documentar, cerrar y atender lo que venga después.</span></div></li>
+      </ol>
+    </section>
+
+    <!-- ============ FORMACION ============ -->
+    <section class="education module" id="formacion" data-module="06">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">06 / 08</span>
+        <span class="sec-head__name mono">Formación</span>
+      </header>
+
+      <div class="edu-top">
+        <div class="edu-card">
+          <span class="mono muted">Instituto Tecnológico de Costa Rica · San Carlos</span>
+          <h2>Ingeniería en Computación</h2>
+          <p class="muted">Etapa final de la carrera.</p>
+          <div class="edu-certs">
+            <div><b>Cisco Networking Academy</b><span>Introducción a Cisco Packet Tracer</span></div>
+            <div><b>Programa Transformación Costa Rica</b><span>Liderazgo transformacional y habilidades blandas · 15 h</span></div>
+            <div><b>Centro Cultural Costarricense</b><span>Inglés en formación activa</span></div>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="86" class="ring__bg"/>
+            <circle cx="100" cy="100" r="86" class="ring__fg" id="ringFg"/>
+          </svg>
+          <div class="ring__label">
+            <span class="ring__num"><span data-count="39">0</span></span>
+            <span class="mono muted">cursos aprobados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="semesters">
+        <div class="semesters__tabs" id="semTabs" role="tablist"></div>
+        <div class="semesters__panel" id="semPanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES (orbit) ============ -->
+    <section class="skills module" data-module="07">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">07 / 08</span>
+        <span class="sec-head__name mono">Habilidades</span>
+      </header>
+      <div class="skills__wrap">
+        <div class="orbit" id="orbit">
+          <div class="orbit__core"><span>JM</span></div>
+          <div class="orbit__ring orbit__ring--1"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Firebase</span></div>
+          <div class="orbit__ring orbit__ring--2"><span>Python</span><span>Java</span><span>FastAPI</span><span>PostgreSQL</span><span>Unity</span><span>Git</span></div>
+          <div class="orbit__ring orbit__ring--3"><span>Scrum</span><span>Jira</span><span>Excel</span><span>Remotion</span><span>Soporte</span><span>PMBOK</span><span>Tailwind</span><span>C#</span></div>
+        </div>
+        <div class="skills__list">
+          <div class="skill-group reveal-up"><span class="mono muted">Desarrollo</span><p>JavaScript · TypeScript · React · Next.js · Tailwind · Python · Java · C# · Firebase · FastAPI · PostgreSQL</p></div>
+          <div class="skill-group reveal-up"><span class="mono muted">Gestión y soporte</span><p>Scrum · PMBOK · Jira · seguimiento de requerimientos · documentación · atención al cliente</p></div>
+          <div class="skill-group reveal-up"><span class="mono muted">Herramientas</span><p>Git · GitHub · Unity · Meta Quest · Excel · Word · PowerPoint · Google Workspace · Remotion</p></div>
+          <div class="skill-group reveal-up"><span class="mono muted">Idiomas</span><p>Español nativo · Inglés en formación activa</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="contact module" id="contacto" data-module="08">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">08 / 08</span>
+        <span class="sec-head__name mono">Contacto</span>
+      </header>
+      <h2 class="contact__title" data-split-hover>Hablemos<i class="dot"></i></h2>
+      <button class="contact__mail" id="copyMail" data-cursor="Copiar" data-magnetic>
+        <span>justinalonsomm@gmail.com</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="contact__links">
+        <a href="https://wa.me/50688291316" target="_blank" rel="noopener" data-magnetic><span class="mono">WhatsApp</span><b>+506 8829-1316</b><i>↗</i></a>
+        <a href="https://www.linkedin.com/in/justin-mart%C3%ADnez-molina-280a2123b/" target="_blank" rel="noopener" data-magnetic><span class="mono">LinkedIn</span><b>Justin Martínez Molina</b><i>↗</i></a>
+        <a href="https://github.com/justinalonsomm" target="_blank" rel="noopener" data-magnetic><span class="mono">GitHub</span><b>@justinalonsomm</b><i>↗</i></a>
+        <a href="assets/docs/Justin-Martinez-CV.pdf" download data-magnetic><span class="mono">Currículum</span><b>Descargar PDF</b><i>↓</i></a>
+      </div>
+      <footer class="footer mono">
+        <span>© <span id="year">2026</span> Justin Alonso Martínez Molina</span>
+        <a href="#inicio">Volver arriba ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast mono" id="toast">Correo copiado</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
