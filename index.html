@@ -27,6 +27,12 @@
     <div class="loader__bar"><span id="loaderBar"></span></div>
   </div>
 
+  <!-- ============ CURTAIN (module transition) ============ -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <span class="curtain__idx mono" id="curtainIdx"></span>
+    <div class="curtain__title" id="curtainTitle"></div>
+  </div>
+
   <!-- ============ CURSOR ============ -->
   <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
   <div class="cursor-dot" id="cursorDot"></div>
@@ -47,6 +53,7 @@
       <a href="#formacion" data-nav>Formación</a>
       <a href="#contacto" data-nav>Contacto</a>
     </nav>
+    <button class="nav__lang" id="langBtn" data-magnetic>EN</button>
     <a href="assets/docs/Justin-Martinez-CV.pdf" download class="nav__cta" data-magnetic>
       <span>CV</span>
       <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -252,6 +259,22 @@
         </div>
       </div>
       <div class="cards" id="cards"><!-- rendered by JS --></div>
+
+      <div class="gh" id="gh">
+        <div class="gh__head">
+          <span class="gh__live mono"><i></i> <span data-t="ghLive">GitHub en vivo</span></span>
+          <a href="https://github.com/justinalonsomm" target="_blank" rel="noopener" class="mono" data-cursor="GitHub">@justinalonsomm ↗</a>
+        </div>
+        <div class="gh__grid">
+          <div class="gh__stat"><b id="ghRepos">—</b><span data-t="ghRepos">repositorios públicos</span></div>
+          <div class="gh__stat"><b id="ghLangsN">—</b><span data-t="ghLangs">lenguajes distintos</span></div>
+          <div class="gh__langs">
+            <div class="gh__bar" id="ghBar"></div>
+            <ul class="gh__legend" id="ghLegend"></ul>
+          </div>
+        </div>
+        <ul class="gh__list" id="ghList"></ul>
+      </div>
     </section>
 
     <!-- ============ CONTENIDO (rail) ============ -->
@@ -405,10 +428,12 @@
 
   <div class="toast mono" id="toast">Correo copiado</div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" crossorigin="anonymous"></script>
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/github.js"></script>
 </body>
 </html>

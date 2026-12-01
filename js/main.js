@@ -42,12 +42,12 @@
   };
   D.semesters.forEach(s => {
     const b = document.createElement("button");
-    b.dataset.sem = s.n; b.textContent = "Semestre " + s.n;
+    b.dataset.sem = s.n; b.textContent = (window.LANG === "en" ? "Semester " : "Semestre ") + s.n;
     b.addEventListener("click", () => renderSem(s.n));
     tabs.appendChild(b);
   });
   const allBtn = document.createElement("button");
-  allBtn.dataset.sem = "all"; allBtn.textContent = "Todos · 39";
+  allBtn.dataset.sem = "all"; allBtn.textContent = (window.LANG === "en" ? "All" : "Todos") + " · 39";
   allBtn.addEventListener("click", () => renderSem("all"));
   tabs.appendChild(allBtn);
   renderSem(1, false);
@@ -80,8 +80,8 @@
   const toast = $("#toast");
   $("#copyMail").addEventListener("click", async () => {
     const mail = "justinalonsomm@gmail.com";
-    try { await navigator.clipboard.writeText(mail); toast.textContent = "Correo copiado"; }
-    catch (e) { location.href = "mailto:" + mail; toast.textContent = "Abriendo correo…"; }
+    try { await navigator.clipboard.writeText(mail); toast.textContent = window.LANG === "en" ? "Email copied" : "Correo copiado"; }
+    catch (e) { location.href = "mailto:" + mail; toast.textContent = window.LANG === "en" ? "Opening email…" : "Abriendo correo…"; }
     toast.classList.add("is-on"); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove("is-on"), 2200);
   });
 
@@ -124,9 +124,36 @@
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
   }
+  /* ---------- Curtain transition between modules ---------- */
+  const curtain = $("#curtain"), cTitle = $("#curtainTitle"), cIdx = $("#curtainIdx");
+  let curtainBusy = false;
+  const jumpTo = (t, id) => {
+    const off = id === "#inicio" ? 0 : -20;
+    if (lenis) lenis.scrollTo(t, { offset: off, immediate: true, force: true });
+    else scrollTo(0, t.getBoundingClientRect().top + scrollY + off);
+    ScrollTrigger.update();
+  };
+  const goCurtain = (t, id, label) => {
+    if (curtainBusy) return; curtainBusy = true;
+    const idx = $(".sec-head__idx", t);
+    cIdx.textContent = idx ? (idx.dataset.final || idx.textContent) : "00 / 08";
+    cTitle.innerHTML = ""; const span = document.createElement("span"); span.textContent = label; cTitle.appendChild(span);
+    const chars = splitChars(span);
+    gsap.timeline({ onComplete: () => { curtainBusy = false; gsap.set(curtain, { visibility: "hidden" }); } })
+      .set(curtain, { visibility: "visible", clipPath: "inset(100% 0% 0% 0%)" })
+      .set(chars, { yPercent: 110 })
+      .to(curtain, { clipPath: "inset(0% 0% 0% 0%)", duration: .7, ease: "expo.inOut" })
+      .to(chars, { yPercent: 0, duration: .6, ease: "expo.out", stagger: .025 }, "-=.25")
+      .from(cIdx, { opacity: 0, y: 10, duration: .4 }, "<")
+      .add(() => jumpTo(t, id))
+      .to(chars, { yPercent: -110, duration: .45, ease: "expo.in", stagger: .015 }, "+=.25")
+      .to(curtain, { clipPath: "inset(0% 0% 100% 0%)", duration: .8, ease: "expo.inOut" }, "-=.2");
+  };
   $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"); const t = id.length > 1 && $(id);
     if (!t) return; e.preventDefault();
+    const label = a.dataset.label || (a.matches("[data-nav],[data-menu]") ? a.textContent.trim() : "");
+    if (label && !reduce) { setTimeout(() => goCurtain(t, id, label), a.matches("[data-menu]") ? 350 : 0); return; }
     lenis ? lenis.scrollTo(t, { offset: id === "#inicio" ? 0 : -20, duration: 1.6 }) : t.scrollIntoView({ behavior: "smooth" });
   }));
 
@@ -149,10 +176,17 @@
     lenis && lenis.start();
     $("#loader").remove();
     intro.play();
-    ScrollTrigger.refresh();
+    setTimeout(() => ScrollTrigger.refresh(), 0);
   };
 
-  if (reduce) { finishLoad(); }
+  let skip = false;
+  try { skip = sessionStorage.getItem("skipLoader") === "1"; sessionStorage.removeItem("skipLoader"); } catch (e) {}
+  if (reduce || skip) {
+    finishLoad();
+    if (skip) { let y = 0; try { y = +sessionStorage.getItem("scrollY") || 0; } catch (e) {}
+      const restore = () => { scrollTo(0, y); lenis && lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update(); };
+      setTimeout(restore, 80); setTimeout(restore, 400); }
+  }
   else {
     gsap.timeline()
       .to(counter, { v: 100, duration: 1.6, ease: "power2.inOut", onUpdate: () => {
@@ -272,8 +306,8 @@
   /* ---------- Counters ---------- */
   $$("[data-count]").forEach(el => {
     const o = { v: 0 };
-    gsap.to(o, { v: +el.dataset.count, duration: 2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%", once: true },
-      onUpdate: () => el.textContent = Math.round(o.v) });
+    ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () =>
+      gsap.to(o, { v: +el.dataset.count, duration: 2, ease: "expo.out", onUpdate: () => el.textContent = Math.round(o.v) }) });
   });
   gsap.from(".stat", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".stats", start: "top 85%", once: true } });
 
