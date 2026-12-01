@@ -194,7 +194,7 @@ const L = {
     cLoc: "Location", cPort: "Portfolio", cMail: "Email",
     hProfile: "Profile", hExp: "Experience", hProj: "Key projects", hEdu: "Education", hSkills: "Skills", hCerts: "Certifications", hLang: "Languages",
     profile: "Computer Engineering student in the final stage of my degree at TEC. I combine <strong>software development</strong> with hands-on experience in <strong>customer service, requirements and delivery</strong>. I built, with a Scrum team, a system a client uses every day, and I run my own digital content business. I'm looking to keep growing as a Computer Engineering professional.",
-    degree: "B.S. Computer Engineering",
+    degree: "Computer Engineering",
     stage: "Final stage", courses: "courses passed",
     brands: "Brands served",
     exp: [
@@ -215,7 +215,7 @@ const L = {
       ["Tools", ["Excel", "Google Workspace", "Unity", "Remotion"]]
     ],
     certs: [["Introduction to Cisco Packet Tracer", "Cisco Networking Academy"], ["Transformational Leadership & Soft Skills", "Transformación Costa Rica · 15 h"]],
-    langs: [["Spanish", "Native", 5], ["English", "Actively studying", 3]]
+    langs: [["Spanish", "Native"], ["English", "Module 5 in progress · Centro Cultural Costarricense"]]
   },
   es: {
     kicker: "Disponible para nuevas oportunidades",
@@ -245,7 +245,7 @@ const L = {
       ["Herramientas", ["Excel", "Google Workspace", "Unity", "Remotion"]]
     ],
     certs: [["Introducción a Cisco Packet Tracer", "Cisco Networking Academy"], ["Liderazgo Transformacional y Habilidades Blandas", "Transformación Costa Rica · 15 h"]],
-    langs: [["Español", "Nativo", 5], ["Inglés", "En formación activa", 3]]
+    langs: [["Español", "Nativo"], ["Inglés", "Módulo 5 en curso · Centro Cultural Costarricense"]]
   }
 };
 const lang = new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
@@ -260,7 +260,7 @@ document.getElementById("tl").innerHTML = T.exp.map(([d, co, role, txt, tags, no
 document.getElementById("projects").innerHTML = T.proj.map(([n, d, s]) => `<div class="proj"><h4>${n}</h4><p>${d}</p><span class="mono">${s}</span></div>`).join("");
 document.getElementById("skills").innerHTML = T.skills.map(([g, xs]) => `<div class="skillgroup"><span class="mono">${g}</span><div class="chips">${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("");
 document.getElementById("certs").innerHTML = T.certs.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
-document.getElementById("langs").innerHTML = T.langs.map(([n, l, v]) => `<div class="lang-row"><div class="list"><div><b>${n}</b><span>${l}</span></div></div><div class="meter">${[1,2,3,4,5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</div></div>`).join("");
+document.getElementById("langs").innerHTML = `<div class="list">${T.langs.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
 try {
   const qr = qrcode(0, "M"); qr.addData("https://justinalonsomm.github.io/" + (lang === "es" ? "?lang=es" : "")); qr.make();
   document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
