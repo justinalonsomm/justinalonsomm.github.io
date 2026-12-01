@@ -1,8 +1,9 @@
-/* Idioma ES / EN. El HTML está en español; aquí van las traducciones al inglés. */
+/* Idioma EN (predeterminado) / ES. El HTML está en español; aquí van las traducciones al inglés. */
 (() => {
   let lang = "es";
-  try { lang = localStorage.getItem("lang") || "es"; } catch (e) {}
-  if (lang !== "en") lang = "es";
+  try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+  if (lang !== "es") lang = "en";
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q === "es" || q === "en") { lang = q; localStorage.setItem("lang", q); } } catch (e) {}
   window.LANG = lang;
   document.documentElement.lang = lang;
 
@@ -13,10 +14,11 @@
     btn.addEventListener("click", () => {
       try { localStorage.setItem("lang", lang === "en" ? "es" : "en"); sessionStorage.setItem("skipLoader", "1"); sessionStorage.setItem("scrollY", String(scrollY)); } catch (e) {}
       document.body.classList.add("is-switching");
-      setTimeout(() => location.reload(), 450);
+      setTimeout(() => { location.search ? (location.href = location.pathname) : location.reload(); }, 450);
     });
   }
   if (lang !== "en") return;
+  document.querySelectorAll("[data-cv]").forEach(a => a.setAttribute("href", "assets/docs/Justin-Martinez-CV-EN.pdf"));
 
   const $ = s => document.querySelector(s);
   const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
@@ -40,7 +42,7 @@
     [".stat:nth-child(2) .stat__label", "Brands served<br>with Sí Fun'K"],
     [".stat:nth-child(3) .stat__label", "Own and team<br>repositories"],
     [".stat:nth-child(4) .stat__label", "Years in<br>administrative roles"],
-    ["#profileText", "I'm a Computer Engineering student in the final stage of my degree. I combine software development fundamentals with real experience serving clients, organizing requirements and delivering projects. I worked with Scrum on a system a client uses every day, and today I run my own digital content business. I'm looking to grow in Tech Support or as a Junior Project Manager."],
+    ["#profileText", "I'm a Computer Engineering student in the final stage of my degree. I combine software development fundamentals with real experience serving clients, organizing requirements and delivering projects. I worked with Scrum on a system a client uses every day, and today I run my own digital content business. I'm looking to keep growing as a Computer Engineering professional."],
     [".profile .chips", '<span class="chip">Problem solving</span><span class="chip">Technical &amp; non-technical communication</span><span class="chip">Scrum · PMBOK</span><span class="chip">Documentation</span><span class="chip">Excel &amp; reporting</span>'],
     [".experience .big-title", '<span class="mask"><span>Track record</span></span>'],
     [".tl-item:nth-of-type(1) .tl-item__meta", "2026 — Present"],
@@ -87,7 +89,7 @@
     [".skill-group:nth-child(4) p", "Spanish (native) · English (actively studying)"],
     [".contact__title", "Let's talk<i class=\"dot\"></i>"],
     [".contact__links a:nth-child(4) span", "Résumé"],
-    [".contact__links a:nth-child(4) b", "Download PDF (ES)"],
+    [".contact__links a:nth-child(4) b", "Download PDF"],
     [".footer a", "Back to top ↑"],
     ['[data-t="ghLive"]', "Live GitHub"],
     ['[data-t="ghRepos"]', "public repositories"],

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Justin Martínez — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0d0d0f; --ink-2: #2a2a2e; --muted: #6f6f76; --faint: #c9c9cd; --line: #e6e6e8;
+    --surface: #f5f5f3; --accent: #2f54ff; --warm: #ff5b24;
+    --display: "Inter Tight", Arial, sans-serif; --body: "Inter", Arial, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: var(--body); color: var(--ink); font-size: 8.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr auto; }
+  .mono { font-family: var(--mono); font-size: 6.6pt; letter-spacing: .06em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .dot { display: inline-block; width: .16em; height: .16em; background: var(--warm); border-radius: 1.5px; margin-left: .05em; }
+
+  /* Header */
+  header { padding: 10mm 14mm 5mm; display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: end; position: relative; }
+  header::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(circle at 1px 1px, rgba(13,13,15,.11) 1px, transparent 0); background-size: 4.2mm 4.2mm;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000); mask-image: linear-gradient(90deg, transparent 30%, #000); }
+  .kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 3mm; color: var(--ink-2); }
+  .kicker i { width: 6px; height: 6px; border-radius: 50%; background: #1fbf6a; }
+  h1 { font: 700 31pt/0.92 var(--display); letter-spacing: -.045em; }
+  .role { margin-top: 2.6mm; font: 500 10.8pt/1.3 var(--display); letter-spacing: -.01em; color: var(--ink-2); }
+  .role b { color: var(--accent); font-weight: 600; }
+  .qr { text-align: center; }
+  .qr .box { width: 25mm; height: 25mm; padding: 1.6mm; border: 1px solid var(--line); border-radius: 3mm; background: #fff; display: grid; place-items: center; }
+  .qr .box img, .qr .box svg { width: 100%; height: 100%; }
+  .qr span { display: block; margin-top: 1.6mm; color: var(--muted); }
+
+  /* Contact strip */
+  .contact { margin: 0 14mm; padding: 2.6mm 0; flex-wrap: nowrap !important; border-top: 1.4px solid var(--ink); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 4mm; flex-wrap: wrap; }
+  .contact div { display: flex; flex-direction: column; gap: .6mm; }
+  .contact b { font-weight: 500; font-size: 7.7pt; white-space: nowrap; color: var(--ink); }
+
+  /* Body */
+  main { padding: 5.5mm 14mm 0; display: grid; grid-template-columns: 1fr 62mm; gap: 9mm; }
+  h2 { display: flex; align-items: center; gap: 2.5mm; margin-bottom: 3.4mm; font: 500 6.8pt/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h2 em { font-style: normal; color: var(--ink); }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  section + section { margin-top: 5mm; }
+  .profile { font: 500 9.6pt/1.4 var(--display); letter-spacing: -.012em; color: var(--ink-2); }
+  .profile strong { color: var(--ink); font-weight: 600; }
+
+  /* Timeline */
+  .tl { position: relative; }
+  .tl::before { content: ""; position: absolute; left: 21mm; top: 1.6mm; bottom: 1.6mm; width: 1px; background: var(--line); }
+  .tl-item { position: relative; display: grid; grid-template-columns: 21mm 1fr; padding-bottom: 3mm; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ""; position: absolute; left: 21mm; top: 1.2mm; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff; border: 1.4px solid var(--faint); }
+  .tl-item.now::before { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 2.5px rgba(47,84,255,.18); }
+  .tl-date { padding-top: .3mm; color: var(--muted); }
+  .tl-body { padding-left: 5mm; }
+  .tl-body h3 { font: 600 10.2pt/1.15 var(--display); letter-spacing: -.02em; }
+  .tl-body h3 span { font: 400 8pt var(--body); color: var(--muted); letter-spacing: 0; }
+  .tl-body p { margin-top: .9mm; color: var(--ink-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 1.6mm; }
+  .tags span { font: 500 6.2pt/1 var(--mono); padding: 1.1mm 1.8mm; border-radius: 99px; background: var(--surface); color: var(--ink-2); letter-spacing: .03em; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; }
+  .proj { padding: 3mm; border: 1px solid var(--line); border-radius: 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
+  .proj h4 { font: 600 9.4pt/1.15 var(--display); letter-spacing: -.02em; }
+  .proj p { font-size: 7.3pt; color: var(--ink-2); line-height: 1.38; }
+  .proj .mono { color: var(--accent); font-size: 6pt; margin-top: auto; }
+
+  /* Aside */
+  aside { background: var(--surface); border-radius: 4mm; padding: 4.4mm 4.4mm; align-self: start; }
+  aside h2::after { background: #e2e2e0; }
+  .edu h3 { font: 600 11.5pt/1.12 var(--display); letter-spacing: -.025em; }
+  .edu p { color: var(--muted); margin-top: .8mm; }
+  .progress { margin-top: 3mm; }
+  .progress .bar { height: 2mm; border-radius: 99px; background: #e4e4e2; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; width: 86.7%; background: var(--ink); border-radius: 99px; }
+  .progress .lbl { display: flex; justify-content: space-between; margin-top: 1.3mm; color: var(--muted); }
+  .progress .lbl b { font: 700 13pt/1 var(--display); color: var(--ink); letter-spacing: -.03em; }
+  .skillgroup + .skillgroup { margin-top: 2.6mm; }
+  .skillgroup .mono { color: var(--muted); margin-bottom: 1.2mm; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .chips span { font-size: 7.3pt; padding: .9mm 2.1mm; border-radius: 99px; background: #fff; border: 1px solid #e4e4e2; }
+  .list > div + div { margin-top: 2.2mm; }
+  .list b { display: block; font-weight: 600; font-size: 8pt; }
+  .list span { color: var(--muted); font-size: 7.6pt; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; }
+  .lang-row + .lang-row { margin-top: 1.8mm; }
+  .meter { display: flex; gap: 1mm; }
+  .meter i { width: 3.2mm; height: 1.4mm; border-radius: 99px; background: #e0e0de; }
+  .meter i.on { background: var(--ink); }
+
+  /* Footer: brands */
+  footer { margin: 0 14mm; padding: 3.4mm 0 8mm; display: flex; align-items: center; gap: 5mm; border-top: 1px solid var(--line); }
+  footer .mono { color: var(--muted); white-space: nowrap; }
+  footer .logos { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 4mm; }
+  footer img { height: 8.5mm; width: auto; max-width: 20mm; object-fit: contain; filter: grayscale(1); opacity: .7; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <span class="kicker mono"><i></i><span data-k="kicker"></span></span>
+      <h1>Justin<br>Martínez<span class="dot"></span></h1>
+      <p class="role" data-k="role"></p>
+    </div>
+    <div class="qr">
+      <div class="box" id="qr"></div>
+      <span class="mono" data-k="qr"></span>
+    </div>
+  </header>
+
+  <div class="contact">
+    <div><span class="mono muted" data-k="cLoc"></span><b>Aguas Zarcas, San Carlos, CR</b></div>
+    <div><span class="mono muted">WhatsApp</span><b>+506 8829-1316</b></div>
+    <div><span class="mono muted" data-k="cMail"></span><b>justinalonsomm@gmail.com</b></div>
+    <div><span class="mono muted">GitHub</span><b>@justinalonsomm</b></div>
+    <div><span class="mono muted" data-k="cPort"></span><b>justinalonsomm.github.io</b></div>
+  </div>
+
+  <main>
+    <div>
+      <section>
+        <h2><em>01</em><span data-k="hProfile"></span></h2>
+        <p class="profile" data-k="profile"></p>
+      </section>
+
+      <section>
+        <h2><em>02</em><span data-k="hExp"></span></h2>
+        <div class="tl" id="tl"></div>
+      </section>
+
+      <section>
+        <h2><em>03</em><span data-k="hProj"></span></h2>
+        <div class="projects" id="projects"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="edu">
+        <h2><span data-k="hEdu"></span></h2>
+        <h3 data-k="degree"></h3>
+        <p>Instituto Tecnológico de Costa Rica (TEC) · San Carlos</p>
+        <div class="progress">
+          <div class="bar"><i></i></div>
+          <div class="lbl"><span class="mono" data-k="stage"></span><span><b>39</b> <span class="mono" data-k="courses"></span></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span data-k="hSkills"></span></h2>
+        <div id="skills"></div>
+      </section>
+
+      <section>
+        <h2><span data-k="hCerts"></span></h2>
+        <div class="list" id="certs"></div>
+      </section>
+
+      <section>
+        <h2><span data-k="hLang"></span></h2>
+        <div id="langs"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <span class="mono" data-k="brands"></span>
+    <div class="logos">
+      <img src="../assets/logos/grupoayj.png" alt="">
+      <img src="../assets/logos/aelectrics.png" alt="">
+      <img src="../assets/logos/constructoramr.png" alt="">
+      <img src="../assets/logos/acometec.png" alt="">
+      <img src="../assets/logos/altamira.png" alt="">
+      <img src="../assets/logos/ma.png" alt="">
+      <img src="../assets/logos/jsportcode.png" alt="">
+    </div>
+  </footer>
+</div>
+
+<script>
+const L = {
+  en: {
+    kicker: "Open to new opportunities",
+    role: "Computer Engineering student <b>· final stage</b><br>Software · Tech support · Project coordination",
+    qr: "Interactive portfolio",
+    cLoc: "Location", cPort: "Portfolio", cMail: "Email",
+    hProfile: "Profile", hExp: "Experience", hProj: "Key projects", hEdu: "Education", hSkills: "Skills", hCerts: "Certifications", hLang: "Languages",
+    profile: "Computer Engineering student in the final stage of my degree at TEC. I combine <strong>software development</strong> with hands-on experience in <strong>customer service, requirements and delivery</strong>. I built, with a Scrum team, a system a client uses every day, and I run my own digital content business. I'm looking to keep growing as a Computer Engineering professional.",
+    degree: "B.S. Computer Engineering",
+    stage: "Final stage", courses: "courses passed",
+    brands: "Brands served",
+    exp: [
+      ["2026 — Now", "Sí Fun'K", "Founder · Digital content & marketing", "I scope client needs, write proposals and coordinate design, filming, editing and motion graphics through delivery.", ["Grupo A&J", "A Electrics", "MR Constructora", "Acometec"], true],
+      ["Ongoing", "JSportCode", "Founder · Sneaker e-commerce", "I handle sales and after-sales on WhatsApp, Instagram and Facebook, and I'm building the store's web platform.", ["Next.js", "FastAPI", "PostgreSQL"], true],
+      ["2024 — 2025", "A.Electryc", "Administration & documentation", "Excel reports, payroll sheets, quotes and document control."],
+      ["2024 — 2025", "Mármol Eléctrica", "Administration & finance", "Accounts receivable and payable, invoices and bank records."],
+      ["2023 — 2024", "Autos Moya", "Administrative & financial support", "Payments, sales, income, expenses and taxes; vehicle credit support."]
+    ],
+    proj: [
+      ["Merecumbé Manager", "Management system for a dance academy: students, payments, receipts, attendance and roles. In daily use.", "Next.js · Firebase · Scrum"],
+      ["TecVerse VR", "University virtual-reality environment, presented at UTN San Carlos.", "Unity · Meta Quest Pro"],
+      ["TECVerse Platform", "Official web platform for TEC Innovation Labs: projects, team and media gallery.", "TypeScript · Next.js"]
+    ],
+    skills: [
+      ["Development", ["TypeScript", "React", "Next.js", "Python", "Java", "Firebase", "PostgreSQL", "Git"]],
+      ["Management & support", ["Scrum", "PMBOK basics", "Jira", "Requirements", "Documentation", "Customer service"]],
+      ["Tools", ["Excel", "Google Workspace", "Unity", "Remotion"]]
+    ],
+    certs: [["Introduction to Cisco Packet Tracer", "Cisco Networking Academy"], ["Transformational Leadership & Soft Skills", "Transformación Costa Rica · 15 h"]],
+    langs: [["Spanish", "Native", 5], ["English", "Actively studying", 3]]
+  },
+  es: {
+    kicker: "Disponible para nuevas oportunidades",
+    role: "Estudiante de Ingeniería en Computación <b>· etapa final</b><br>Software · Soporte técnico · Coordinación de proyectos",
+    qr: "Portafolio interactivo",
+    cLoc: "Ubicación", cPort: "Portafolio", cMail: "Correo",
+    hProfile: "Perfil", hExp: "Experiencia", hProj: "Proyectos clave", hEdu: "Educación", hSkills: "Habilidades", hCerts: "Certificaciones", hLang: "Idiomas",
+    profile: "Estudiante de Ingeniería en Computación en la etapa final de la carrera en el TEC. Combino <strong>desarrollo de software</strong> con experiencia práctica en <strong>atención al cliente, requerimientos y entregas</strong>. Construí con un equipo Scrum un sistema que un cliente usa a diario y dirijo mi propio emprendimiento de contenido digital. Busco seguir creciendo como profesional en Ingeniería en Computación.",
+    degree: "Ingeniería en Computación",
+    stage: "Etapa final", courses: "cursos aprobados",
+    brands: "Marcas atendidas",
+    exp: [
+      ["2026 — Hoy", "Sí Fun'K", "Fundador · Contenido y marketing digital", "Defino necesidades y alcance con cada cliente, preparo propuestas y coordino diseño, grabación, edición y motion graphics hasta la entrega.", ["Grupo A&J", "A Electrics", "MR Constructora", "Acometec"], true],
+      ["En curso", "JSportCode", "Fundador · E-commerce de calzado", "Atiendo ventas y posventa por WhatsApp, Instagram y Facebook, y desarrollo la plataforma web de la tienda.", ["Next.js", "FastAPI", "PostgreSQL"], true],
+      ["2024 — 2025", "A.Electryc", "Área administrativa y documental", "Reportes y planillas en Excel, proformas y control documental."],
+      ["2024 — 2025", "Mármol Eléctrica", "Área administrativa y financiera", "Cuentas por cobrar y por pagar, facturas y registros bancarios."],
+      ["2023 — 2024", "Autos Moya", "Apoyo administrativo y financiero", "Pagos, ventas, ingresos, egresos e impuestos; apoyo en crédito de vehículos."]
+    ],
+    proj: [
+      ["Merecumbé Manager", "Sistema de gestión para una academia de baile: alumnos, pagos, recibos, asistencia y roles. En uso diario.", "Next.js · Firebase · Scrum"],
+      ["TecVerse VR", "Entorno universitario de realidad virtual, presentado en la UTN San Carlos.", "Unity · Meta Quest Pro"],
+      ["TECVerse Platform", "Plataforma web oficial de TEC Innovation Labs: proyectos, equipo y galería.", "TypeScript · Next.js"]
+    ],
+    skills: [
+      ["Desarrollo", ["TypeScript", "React", "Next.js", "Python", "Java", "Firebase", "PostgreSQL", "Git"]],
+      ["Gestión y soporte", ["Scrum", "Fundamentos PMBOK", "Jira", "Requerimientos", "Documentación", "Atención al cliente"]],
+      ["Herramientas", ["Excel", "Google Workspace", "Unity", "Remotion"]]
+    ],
+    certs: [["Introducción a Cisco Packet Tracer", "Cisco Networking Academy"], ["Liderazgo Transformacional y Habilidades Blandas", "Transformación Costa Rica · 15 h"]],
+    langs: [["Español", "Nativo", 5], ["Inglés", "En formación activa", 3]]
+  }
+};
+const lang = new URLSearchParams(location.search).get("lang") === "es" ? "es" : "en";
+const T = L[lang];
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-k]").forEach(el => el.innerHTML = T[el.dataset.k]);
+document.getElementById("tl").innerHTML = T.exp.map(([d, co, role, txt, tags, now]) => `
+  <div class="tl-item${now ? " now" : ""}">
+    <span class="tl-date mono">${d}</span>
+    <div class="tl-body"><h3>${co} <span>· ${role}</span></h3><p>${txt}</p>${tags ? `<div class="tags">${tags.map(t => `<span>${t}</span>`).join("")}</div>` : ""}</div>
+  </div>`).join("");
+document.getElementById("projects").innerHTML = T.proj.map(([n, d, s]) => `<div class="proj"><h4>${n}</h4><p>${d}</p><span class="mono">${s}</span></div>`).join("");
+document.getElementById("skills").innerHTML = T.skills.map(([g, xs]) => `<div class="skillgroup"><span class="mono">${g}</span><div class="chips">${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("");
+document.getElementById("certs").innerHTML = T.certs.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
+document.getElementById("langs").innerHTML = T.langs.map(([n, l, v]) => `<div class="lang-row"><div class="list"><div><b>${n}</b><span>${l}</span></div></div><div class="meter">${[1,2,3,4,5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</div></div>`).join("");
+try {
+  const qr = qrcode(0, "M"); qr.addData("https://justinalonsomm.github.io/" + (lang === "es" ? "?lang=es" : "")); qr.make();
+  document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+} catch (e) { document.getElementById("qr").textContent = "justinalonsomm.github.io"; }
+</script>
+</body>
+</html>
